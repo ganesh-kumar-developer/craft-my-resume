@@ -1,0 +1,61 @@
+<div class="card card-xl bg-base-100 image-full shadow-sm">
+  <div class="card-body">
+    <div class="rounded-xl min-h-[80vh] hero">
+      <div class="hero-overlay rounded-xl"></div>
+      <div class="hero-content text-neutral-content text-center">
+        <div class="max-w-md">
+          <div class="bg-300 animate-gradient-x text-white">
+            <div class="hero-content text-center">
+              <div>
+                <div class="flex flex-col md:flex-row bg-gray-900 text-white rounded-2xl shadow-xl p-6 min-h-[80vh]">
+  
+                    <!-- Left Section -->
+                    <div class="md:w-1/2 flex flex-col justify-center items-center space-y-6 border-b md:border-b-0 md:border-r border-gray-700 pr-0 md:pr-6 pb-6 md:pb-0">
+                      <h2 class="text-2xl font-bold mb-4">Start Your Resume</h2>
+                      
+                      <!-- Create Resume -->
+                      <button (click)="onCreate()" 
+                        class="w-3/4 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-500 font-semibold shadow hover:opacity-90 transition">
+                        Create My Resume
+                      </button>
+                  
+                      <!-- Upload Resume -->
+                      <button (click)="onUpload()" 
+                        class="w-3/4 py-3 rounded-xl bg-gradient-to-r from-indigo-400 to-purple-500 font-semibold shadow hover:opacity-90 transition">
+                        Upload Resume
+                      </button>
+                  
+                      <!-- LinkedIn URL -->
+                      <div class="w-3/4 flex space-x-2">
+                        <input type="text" [(ngModel)]="linkedinUrl" 
+                          placeholder="Paste LinkedIn URL"
+                          class="flex-1 px-3 py-2 rounded-lg text-gray-900">
+                        <button (click)="onLinkedIn()" 
+                          class="px-4 py-2 bg-blue-600 rounded-lg font-medium hover:bg-blue-500">
+                          Go
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <!-- Right Section -->
+                    <div class="md:w-1/2 flex justify-center items-center p-6">
+                      <!-- Dynamic area -->
+                      <ng-container [ngSwitch]="mode">
+                        
+                        <p *ngSwitchDefault class="text-gray-400">Choose an option to begin.</p>
+                        
+                        <!-- Form mode -->
+                        <!-- <app-resume-form *ngSwitchCase="'form'" [prefillData]="formData"></app-resume-form> -->
+                      
+                      </ng-container>
+                    </div>
+                  </div>
+                  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
